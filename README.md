@@ -2,6 +2,39 @@
 
 Um agente que planeja, delega e decide. Ele não implementa: divide o objetivo em etapas, entrega cada uma a um subagent e só a marca como concluída depois de uma verificação independente.
 
+## Outras ferramentas
+
+Este README descreve a versão do **Claude Code** (pasta `.claude/`). Há também:
+
+- [`antigravity/`](antigravity/README.md), para o Google Antigravity
+- [`codex/`](codex/README.md), para o OpenAI Codex (ainda não testada em um Codex real)
+
+Instale uma versão por projeto. O que o hook consegue impor em cada uma:
+
+| Regra | Claude Code | Antigravity | Codex |
+|---|---|---|---|
+| Bloquear `.env` e fora do projeto | hook | hook | hook (só `apply_patch`) |
+| Escopo de escrita | hook (implementador) | hook (todos os subagents) | hook (todos, só `apply_patch`) |
+| Orquestrador lê só `memoria/` e `docs/` | hook | hook | instrução |
+
+## O que muda em effort e modelo
+
+| Agente | Claude Code | Codex | Antigravity |
+|---|---|---|---|
+| `orquestrador` | opus, `high` | o da sessão (é uma skill) | `pro` |
+| `explorador` | haiku, sem effort definido | `low` | `flash` |
+| `implementador` | sonnet, sem effort definido | `medium` | `pro` |
+| `revisor` | sonnet, `high` | `high` | `pro` |
+| `tester` | sonnet, `low` | `low` | `flash` |
+| `docs-sync` | haiku, `high` | `high` | `flash` |
+
+O que ficou de fora:
+
+- **Antigravity:** os agentes não definem effort, só o nível do modelo (`pro` ou `flash`). Para mudar o effort da sessão, use `agy --effort high`.
+- **Codex:** os agentes não fixam modelo, então todos usam o da sessão. O effort do `orquestrador` também é o da sessão: escolha `high` para ficar próximo do original.
+- **Codex:** os valores de `explorador` e `implementador` foram escolhidos para essa versão, pois o original não os define.
+- **Limite de turnos:** o `maxTurns` dos agentes do Claude Code não existe nas outras duas versões.
+
 ## Agentes
 
 | Agente | Modelo | Papel |
