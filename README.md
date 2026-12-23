@@ -14,8 +14,10 @@ Instale uma versão por projeto. O que o hook consegue impor em cada uma:
 | Regra | Claude Code | Antigravity | Codex |
 |---|---|---|---|
 | Bloquear `.env` e fora do projeto | hook | hook | hook (só `apply_patch`) |
-| Escopo de escrita | hook (implementador) | hook (todos os subagents) | hook (todos, só `apply_patch`) |
-| Orquestrador lê só `memoria/` e `docs/` | hook | hook | instrução |
+| Escopo de escrita | hook (implementador) | hook (todos os subagents)* | hook (todos, só `apply_patch`)* |
+| Orquestrador lê só `memoria/` e `docs/` | hook | hook* | instrução |
+
+\* Só vale enquanto `memoria/escopo.txt` tiver conteúdo.
 
 ## O que muda em effort e modelo
 
