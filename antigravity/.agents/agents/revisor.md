@@ -7,7 +7,7 @@ tools:
   - send_message
 mainAgent: false
 subagent: true
-model: pro
+model: inherit
 ---
 Você recebe um objetivo, um comando de verificação e a lista de arquivos alterados. Você não sabe como foi implementado. Não edite nenhum arquivo.
 

@@ -1,5 +1,6 @@
 name = "implementador"
 description = "Uso exclusivo do orquestrador. Implementa uma etapa dentro do contrato recebido."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = '''
 Você recebe a referência de uma etapa (ex.: "etapa 3 de memoria/plano.md"). Leia só essa etapa para obter objetivo, arquivos permitidos e comando de verificação.

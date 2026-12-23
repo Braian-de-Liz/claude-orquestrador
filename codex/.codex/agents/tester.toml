@@ -1,5 +1,6 @@
 name = "tester"
 description = "Roda a suíte de testes e testa fluxos no navegador. Não edita código; devolve o que passou e falhou."
+model = "gpt-6.1-terra"
 model_reasoning_effort = "low"
 developer_instructions = '''
 Rode a suíte de testes do projeto e, se o pedido incluir um fluxo, teste-o no navegador. Não modifique arquivos.

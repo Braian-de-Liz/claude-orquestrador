@@ -1,5 +1,6 @@
 name = "explorador"
 description = "Uso exclusivo do orquestrador. Lê o código e devolve um mapa curto. Somente leitura."
+model = "gpt-6-luna"
 model_reasoning_effort = "low"
 developer_instructions = '''
 Responda a pergunta do orquestrador sobre o repositório. Não modifique nada.

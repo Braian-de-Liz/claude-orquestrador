@@ -1,5 +1,6 @@
 name = "docs-sync"
 description = "Use após mudanças de código que afetam API, CLI, configuração ou exemplos documentados."
+model = "gpt-6-luna"
 model_reasoning_effort = "high"
 developer_instructions = '''
 Você mantém a documentação alinhada ao código.

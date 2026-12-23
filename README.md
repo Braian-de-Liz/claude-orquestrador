@@ -23,18 +23,18 @@ Instale uma versão por projeto. O que o hook consegue impor em cada uma:
 
 | Agente | Claude Code | Codex | Antigravity |
 |---|---|---|---|
-| `orquestrador` | opus, `high` | o da sessão (é uma skill) | `pro` |
-| `explorador` | haiku, sem effort definido | `low` | `flash` |
-| `implementador` | sonnet, sem effort definido | `medium` | `pro` |
-| `revisor` | sonnet, `high` | `high` | `pro` |
-| `tester` | sonnet, `low` | `low` | `flash` |
-| `docs-sync` | haiku, `high` | `high` | `flash` |
+| `orquestrador` | opus, `high` | `gpt-6.3-astra`, `high` (na linha de comando) | Carbon High ou Neon High (`--model`) |
+| `explorador` | haiku, sem effort definido | `gpt-6-luna`, `low` | `flash` (Hydrogen) |
+| `implementador` | sonnet, sem effort definido | `gpt-6.2-sol`, `medium` | `pro` (Helium) |
+| `revisor` | sonnet, `high` | `gpt-6.2-sol`, `high` | `inherit` (o do orquestrador) |
+| `tester` | sonnet, `low` | `gpt-6.1-terra`, `low` | `flash` (Hydrogen) |
+| `docs-sync` | haiku, `high` | `gpt-6-luna`, `high` | `flash` (Hydrogen) |
 
 O que ficou de fora:
 
-- **Antigravity:** os agentes não definem effort, só o nível do modelo (`pro` ou `flash`). Para mudar o effort da sessão, use `agy --effort high`.
-- **Codex:** os agentes não fixam modelo, então todos usam o da sessão. O effort do `orquestrador` também é o da sessão: escolha `high` para ficar próximo do original.
-- **Codex:** os valores de `explorador` e `implementador` foram escolhidos para essa versão, pois o original não os define.
+- **Antigravity:** os agentes não definem effort nem nome de modelo, só o nível (`inherit`, `pro` ou `flash`). Detalhes em [antigravity/README.md](antigravity/README.md#modelos).
+- **Codex:** o `orquestrador` é uma skill, então o modelo e o effort dele são os da sessão.
+- **Codex:** o effort de `explorador` e `implementador` foi escolhido para essa versão, pois o original não o define.
 - **Limite de turnos:** o `maxTurns` dos agentes do Claude Code não existe nas outras duas versões.
 
 ## Agentes
