@@ -1,0 +1,5 @@
+memoria/
+.codegraph/
+graphify-out/
+.claude/settings.local.json
+.env*
